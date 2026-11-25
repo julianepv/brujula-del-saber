@@ -1,0 +1,77 @@
+.current-experience {
+  --current-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: clip;
+  border-radius: 14px;
+  background: var(--p-deep);
+  color: #e5eee7;
+}
+.current-scene { position: relative; isolation: isolate; min-height: clamp(460px, 42vw, 600px); }
+.current-scene > img { position: absolute; right: 0; top: 0; z-index: -2; width: 80%; height: 100%; object-fit: contain; object-position: right center; }
+.current-scene::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #032d2df2, #032d2db8 30%, #032d2d00 65%); }
+.current-introduction { width: 41%; padding: 40px; }
+.topics-page .current-experience h2 { margin: 0 0 20px; color: #f4f4e9; font-size: clamp(2rem, 4vw, 3.6rem); letter-spacing: -.035em; line-height: 1.1; }
+.current-introduction > p { margin: 0 0 20px; font: 600 clamp(1.3rem, 2vw, 1.7rem)/1.4 var(--p-heading); }
+.current-introduction > span { display: block; max-width: 28ch; color: #c7dcd2; line-height: 1.55; }
+.current-photo-note { position: absolute; bottom: 0; left: 0; right: 0; margin: 0; padding: 12px 40px; background: #032d2deb; color: #d0e0d7; font-size: 14px; }
+.current-workbench { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 32px 40px; border-top: 1px solid #769083; }
+.current-model { min-width: 0; }
+.topics-page .current-experience h3 { margin: 0; color: #e5eee7; font-size: 18px; line-height: 1.4; }
+.current-model > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.current-wire { stroke: #adc7b9; }
+.current-blade { transform-origin: 210px 58px; transform: rotate(-28deg); transition: transform 180ms var(--current-ease); }
+.current-experience[data-closed='true'] .current-blade { transform: rotate(0); }
+.current-lamp-body { fill: var(--p-deep); }
+.current-lamp-light { fill: #f2c06f; opacity: 0; }
+.current-experience[data-closed='true'] .current-lamp-light { opacity: 1; transition: opacity 180ms var(--current-ease); }
+.current-filament { stroke: #d8e2cb; }
+.current-experience[data-closed='true'] .current-filament { stroke: #644014; }
+.current-labels { fill: #d2e1d7; font: 16px var(--p-body); }
+.current-flow { opacity: 0; stroke: #f3c77e; fill: #f3c77e; }
+.current-experience[data-closed='true'] .current-flow { opacity: 1; }
+.current-particle { stroke: none; }
+.current-model-note { margin: 12px 0 0; max-width: 62ch; color: #c7dcd2; font-size: 15px; line-height: 1.5; }
+.current-model-note strong { font-weight: 600; }
+.current-status { margin: 0 0 22px; min-height: 5.5em; font-size: 18px; line-height: 1.5; }
+.current-status > strong { display: block; margin-bottom: 5px; color: #f3c77e; font: 700 23px/1.4 var(--p-heading); }
+.current-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.current-experience button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 12px 16px; border: 1px solid #8fae9f; border-radius: 8px; background: transparent; color: #e5eee7; font: 700 14px/1.5 var(--p-heading); transition: transform 120ms var(--current-ease); }
+.current-experience .current-switch { background: var(--p-gold); border-color: var(--p-gold); color: var(--p-deep); }
+.current-experience button:active:not(:focus-visible) { transform: scale(.98); }
+.current-experience button[aria-pressed='true']:not(.current-switch) { background: #20554f; }
+.current-experience .current-explanation { margin: 20px 0 0; color: #c7dcd2; font-size: 16px; line-height: 1.55; max-width: 48ch; }
+.current-controls > a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 16px; color: #f3c77e; font-weight: 600; }
+.topics-page .current-experience :is(a, button):focus-visible { outline: 3px solid #f5d69f; outline-offset: 4px; }
+.current-reduced-note { display: none; }
+.current-experience[data-instant='true'] :is(.current-blade, .current-lamp-light) { transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .current-experience button:hover { background: #20554f; }
+  .current-experience .current-switch:hover { background: #f0c98b; }
+  .current-controls > a:hover { text-decoration: underline; }
+}
+@media (max-width: 1099px) {
+  .current-introduction { padding: 30px; width: 47%; }
+  .current-workbench { padding: 28px; gap: 28px; }
+  .current-photo-note { padding-inline: 28px; }
+}
+@media (max-width: 759px) {
+  .current-scene { min-height: 0; display: flex; flex-direction: column; }
+  .current-introduction { order: -1; width: 100%; padding: 26px 24px 20px; }
+  .current-introduction > p { margin-bottom: 12px; }
+  .current-introduction > span { max-width: 34ch; font-size: 17px; }
+  .current-scene > img { position: static; width: 100%; height: auto; aspect-ratio: 1586 / 992; }
+  .current-scene::after { display: none; }
+  .current-photo-note { position: static; padding: 12px 24px; font-size: 13px; }
+  .current-workbench { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 26px 24px; }
+  .current-status { min-height: 7em; margin-bottom: 16px; }
+  .current-actions { flex-direction: column; align-items: stretch; }
+  .current-model-note { font-size: 15px; }
+  .current-labels { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current-experience :is(button, .current-blade, .current-lamp-light) { transition: none; }
+  .current-experience button:active { transform: none; }
+  .current-particle { visibility: hidden; }
+  .current-reduced-note { display: inline; }
+}

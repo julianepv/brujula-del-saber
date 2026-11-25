@@ -1,5 +1,5 @@
 # La Brújula del Saber — Learning journey design
-Objective: Design interactive alternatives for the educational portal; branch: design/brujula-learning-journey.
+Objective: Design and implement the selected guided learning route in React/TypeScript; branch: design/brujula-learning-journey.
 Delivery: ask-on-risk, local only; checks: self-contained HTML structure, interaction probes, accessibility review; production build/lint as available.
 
 ## Specs
@@ -10,9 +10,15 @@ S4. “presentaciones en Canva, Genially, Videos, imágenes y formulario de goog
 S5. “una buena experiencia de usuario, que cuando el estudiante entre sepa como moverse y lo que se quieres.”
 S6. “Utiliza las skill gentle-design, gentle-ui-design, ui-ux-pro-max y web-design-guidelines, para hacer un buen diseño de interfaz grafica y experiencia de usuario”
 
+S7. “Implement the design artboard design/brujula-circuits/01-ruta-guiada.html” / “Implement it in the project's real stack. Use the artboard as the visual spec: map its parts to the project's existing components and styles, and do not copy the artboard HTML verbatim.”
+S8. “Report progress with the gentle_design tool: action \"handoff\", target \"brujula-circuits/01-ruta-guiada.html\", status \"in_progress\" when you start; status \"implemented\" when it is done, with previewUrl set to the running app's loopback URL (localhost, 127.0.0.1 or [::1]) when one is running, so the canvas can compare it with the artboard.” / “This handoff itself commits nothing.”
+
 ## Tasks
 T1 | S1–S6 | gentle-ai-worker (context backstop) | done | Created 3 independent artboards, manifest and 22 interaction/structural checks; RED exit 1 before files; GREEN 22/22 exit 0; lint exit 0; parent build exit 0; commit: fe4cbcb.
 T2 | S1–S6 | parent | done | Parent spot-check 22/22; canvas open; build exit 0; committed-range native assessment medium, reviewDue false (under_budget); browser visual validation unavailable and explicitly disclosed; deliverable commit: fe4cbcb.
+
+T3 | S1–S8 | gentle-ai-worker (context backstop) | done | React components/CSS and reducer implemented; RED exit 1 before unit; GREEN 21/21 app checks, 22/22 artboard checks, lint exit 0; parent build/typecheck exit 0; commit: not requested for this handoff.
+T4 | S7–S8 | parent | done | Parent 21/21 app + 22/22 artboard checks, build/typecheck and preview HTTP/assets passed; canvas marked implemented with http://127.0.0.1:4173/; native assessment and browser checks unavailable as disclosed; commit: none for this handoff.
 
 ## Log
 L1. Original request verbatim:
@@ -29,3 +35,21 @@ L7. Delivered design/brujula-circuits/01-ruta-guiada.html, 02-cuaderno-exploraci
 L8. Canvas opened at http://127.0.0.1:42043/bp9s8hPVmC8Px_Bm6JR5p3vf_IqBpZw0/d/brujula-circuits/ . Recommended 01 Ruta guiada for clear orientation; 02 prioritizes reading, 03 experimentation. No artboard chosen for production yet. First native assessment unavailable because new design files are untracked; no lineage created; committed-only range assessment will use exact local design work unit.
 L9. Work unit scope is 3 comparable self-contained alternatives plus one shared contract-check harness and manifest; 1297 design lines reported. Larger than the advisory 400-line slice because standalone code is intentionally repeated and the harness/manifest validates all three; no line compression. Local only, no push/PR/deploy. Rollback boundary is only design/brujula-circuits/ and this task document; unrelated user PDFs, .agents/, skills-lock.json and production source preserved.
 L10. Deliverable committed locally as fe4cbcb0527bd35a9cb75f88f2d4979c7ec39c2f (1327 authored insertions including task doc). Committed-only native assessment from 31e52b4: nativeRisk medium, reviewDue false, reviewDueReason under_budget, candidate not consumed; no native review started or claimed approved. Risk: none — isolated new designs, no shared production contracts/logic modified. Production implementation, real resource URLs, external results integration and deployment remain outside this design delivery. Browser visual/zoom/screen-reader checks were unavailable, not passed. Canvas comments resolved: none (no comment request).
+L11. Implementation handoff, verbatim:
+Implement the design artboard design/brujula-circuits/01-ruta-guiada.html
+
+Artboard: design/brujula-circuits/01-ruta-guiada.html
+Title: Ruta guiada · recomendada
+Tradeoff: La brújula lateral, el siguiente paso y el punto de orientación facilitan empezar sin perderse. La lectura se divide en etapas: orienta mejor, pero exige navegar para comparar contenidos alejados.
+
+Implement it in the project's real stack. Use the artboard as the visual spec: map its parts to the project's existing components and styles, and do not copy the artboard HTML verbatim.
+
+Report progress with the gentle_design tool: action "handoff", target "brujula-circuits/01-ruta-guiada.html", status "in_progress" when you start; status "implemented" when it is done, with previewUrl set to the running app's loopback URL (localhost, 127.0.0.1 or [::1]) when one is running, so the canvas can compare it with the artboard.
+This design belongs to an ODD feature: track this implementation in odd/tasks/brujula-learning-journey.md (add or reopen its task there and log this handoff).
+This handoff itself commits nothing.
+
+L12. Selected design/brujula-circuits/01-ruta-guiada.html; alternatives 02 and 03 remain alternatives. Canvas handoff set in_progress. Implement with React 19/TypeScript, existing Tailwind import and scoped App.css; replace the placeholder App, not the artboard. Reuse lucide-react Compass. No production portal component helpers exist. Preserve artboard amber/slate/cream palette, system font and responsive navigation. Resource links still absent; no external platform sync, storage or fictitious outcomes.
+L13. Baseline a58e81c4065c5f73f41dea13ee9b5f86973ae485. Existing build/lint previously passed. React official docs consulted through Context7: reducer state, cleaned-up event listeners, controlled radio inputs. Available tests: Node built-ins + TypeScript transpilation + react-dom/server; no jsdom/testing-library/Playwright/browser available. Meaningful checks must distinguish state/render verification from unavailable full-browser interactions. No dependency installation or environment changes authorized as part of this approach. Forecast ~700–1100 new/changed lines for one coherent React UI with tests; no artificial slicing/code compression. Risk: none anticipated, new learning UI replaces only the explicitly requested placeholder; no shared unrequested logic changed. No commit or deployment in this handoff.
+L14. Worker T3 returned React component architecture mapped from selected artboard, preserving Spanish content and truthful resource/demo states. New typed reducer retains quiz/confidence/circuit/review state above stage unmounts; App cleans hash subscription and manages focus; seven learning components replace static HTML. Worker RED: scripts/check-learning-app.cjs exit 1 (missing new journey.ts module, not existing regression); GREEN 21/21 state/React SSR/static checks, existing artboard 22/22, lint exit 0. Parent reran both suites with same totals and git diff --check passed. Parent npm run build includes tsc -b and Vite; exit 0, 2158 modules transformed. No dependencies changed.
+L15. Native assessment attempt with intendedUntracked was rejected before execution because ASSESS does not accept that selector; ordinary ASSESS returned nativeRisk unassessable due to untracked files requiring explicit declaration, fallback medium with writer self-verification and no independent verifier. No native review started and no approval claimed; no index staging or commit performed merely to change assessment scope. Browser-based layout/back-forward/focus/mobile/zoom/screen-reader checks remain unavailable, not passed. The Node checks cover reducer sequences rendered through actual React components, not browser clicks.
+L16. Production preview started as session job-3 via npm run preview -- --host 127.0.0.1 --port 4173 --strictPort. Bounded readiness/HTTP smoke job-4 exit 0: root HTTP 200, Spanish document/branded title, built JS and CSS assets each HTTP 200 with nonempty payload. Local URL http://127.0.0.1:4173/. Canvas handoff set implemented and previewUrl attached; Compare available. All S1–S8 implementation deliverables covered within local/demo scope. Functional evidence is state/SSR plus HTTP/build, not browser rendering. No commits, staging, dependency changes, push or deploy. Risk: none — requested placeholder replacement, no unrequested shared behavior, credentials, persistence, concurrency or delivery changes. Next: human visual review using canvas Compare; real teacher links remain needed for external resources.

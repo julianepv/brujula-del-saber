@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "chosen": "01-coleccion.html",
+  "handoffs": {
+    "01-coleccion.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-11-25T21:12:37.253Z",
+      "startedAt": "2026-11-25T21:38:48.485Z",
+      "implementedAt": "2026-11-25T21:39:16.821Z",
+      "feature": "odd/tasks/brujula-portal-redesign.md",
+      "note": "Existing React implementation confirmed. Local production preview respondsHTTP200; previous build/lint and11/11 browser checks remain applicable. No new source changes, commits or deployment. Live PhET verification remains pending.",
+      "previewUrl": "http://127.0.0.1:4174/"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "chosen": "01-ruta-guiada.html",
+  "handoffs": {
+    "01-ruta-guiada.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-11-25T20:13:17.091Z",
+      "startedAt": "2026-11-25T20:13:23.240Z",
+      "implementedAt": "2026-11-25T20:25:45.890Z",
+      "feature": "odd/tasks/brujula-learning-journey.md",
+      "note": "Implemented in React/TypeScript components with artboard-matched styling, five hash-linked stages, circuit toggle, feedback/retry and self-assessment. App checks 21/21; artboard checks 22/22; lint, TypeScript/Vite build and preview HTTP/assets pass. Browser visual/focus/mobile checks unavailable; teacher resource URLs remain pending. No commit or deployment.",
+      "previewUrl": "http://127.0.0.1:4173/"
+    }
+  }
+}

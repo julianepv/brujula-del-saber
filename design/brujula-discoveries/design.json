@@ -1,0 +1,28 @@
+{
+  "title": "La Brújula del Saber · nueva identidad",
+  "brief": "Portal de circuitos eléctricos para duodécimo grado, con imágenes originales y cinco secciones.",
+  "feature": "odd/tasks/brujula-portal-redesign.md",
+  "artboards": [
+    {
+      "file": "01-coleccion.html",
+      "title": "Colección de descubrimientos",
+      "tradeoff": "Inmersión e identidad; exige áreas claras para lectura prolongada.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-atlas.html",
+      "title": "Atlas de la electricidad",
+      "tradeoff": "Lectura y diagramas; menos inmersivo.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-ciencia-pop.html",
+      "title": "Ciencia en primer plano",
+      "tradeoff": "Mayor energía gráfica; menor densidad de estudio.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

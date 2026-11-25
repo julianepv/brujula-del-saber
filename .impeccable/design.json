@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T21:28:48.329Z",
+  "title": "Design System: La Brújula del Saber",
+  "extensions": {
+    "colorMeta": {
+      "deep-petrol": {
+        "displayName": "Deep petrol",
+        "role": "primary",
+        "canonical": "#073c3b",
+        "tonalRamp": [
+          "oklch(15% 0.020 185)",
+          "oklch(25% 0.032 185)",
+          "oklch(35% 0.040 185)",
+          "oklch(45% 0.044 185)",
+          "oklch(57.99999999999999% 0.044 185)",
+          "oklch(70% 0.036 185)",
+          "oklch(84% 0.022 185)",
+          "oklch(95% 0.007 185)"
+        ]
+      },
+      "learning-teal": {
+        "displayName": "Learning teal",
+        "role": "primary",
+        "canonical": "#12675f",
+        "tonalRamp": [
+          "oklch(15% 0.030 180)",
+          "oklch(25% 0.046 180)",
+          "oklch(35% 0.058 180)",
+          "oklch(45% 0.064 180)",
+          "oklch(57.99999999999999% 0.063 180)",
+          "oklch(70% 0.053 180)",
+          "oklch(84% 0.031 180)",
+          "oklch(95% 0.010 180)"
+        ]
+      },
+      "warm-brass": {
+        "displayName": "Warm brass",
+        "role": "secondary",
+        "canonical": "#e1b36a",
+        "tonalRamp": [
+          "oklch(15% 0.036 78)",
+          "oklch(25% 0.057 78)",
+          "oklch(35% 0.071 78)",
+          "oklch(45% 0.079 78)",
+          "oklch(57.99999999999999% 0.077 78)",
+          "oklch(70% 0.065 78)",
+          "oklch(84% 0.039 78)",
+          "oklch(95% 0.013 78)"
+        ]
+      },
+      "reading-paper": {
+        "displayName": "Reading paper",
+        "role": "neutral",
+        "canonical": "#f5f7f4",
+        "tonalRamp": [
+          "oklch(15% 0.004 145)",
+          "oklch(25% 0.006 145)",
+          "oklch(35% 0.008 145)",
+          "oklch(45% 0.009 145)",
+          "oklch(57.99999999999999% 0.009 145)",
+          "oklch(70% 0.007 145)",
+          "oklch(84% 0.004 145)",
+          "oklch(95% 0.001 145)"
+        ]
+      },
+      "reading-ink": {
+        "displayName": "Reading ink",
+        "role": "neutral",
+        "canonical": "#142e30",
+        "tonalRamp": [
+          "oklch(15% 0.010 190)",
+          "oklch(25% 0.016 190)",
+          "oklch(35% 0.020 190)",
+          "oklch(45% 0.022 190)",
+          "oklch(57.99999999999999% 0.021 190)",
+          "oklch(70% 0.018 190)",
+          "oklch(84% 0.011 190)",
+          "oklch(95% 0.003 190)"
+        ]
+      },
+      "secondary-ink": {
+        "displayName": "Secondary ink",
+        "role": "neutral",
+        "canonical": "#4c6464",
+        "tonalRamp": [
+          "oklch(15% 0.008 190)",
+          "oklch(25% 0.013 190)",
+          "oklch(35% 0.016 190)",
+          "oklch(45% 0.018 190)",
+          "oklch(57.99999999999999% 0.017 190)",
+          "oklch(70% 0.015 190)",
+          "oklch(84% 0.009 190)",
+          "oklch(95% 0.003 190)"
+        ]
+      },
+      "separator": {
+        "displayName": "Separator",
+        "role": "neutral",
+        "canonical": "#d5e0db",
+        "tonalRamp": [
+          "oklch(15% 0.007 160)",
+          "oklch(25% 0.011 160)",
+          "oklch(35% 0.013 160)",
+          "oklch(45% 0.015 160)",
+          "oklch(57.99999999999999% 0.015 160)",
+          "oklch(70% 0.012 160)",
+          "oklch(84% 0.007 160)",
+          "oklch(95% 0.002 160)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Photographic introduction only."
+      },
+      "body": {
+        "displayName": "Reading",
+        "purpose": "Educational explanations and instructions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mobile-menu",
+        "value": "0 12px 18px -12px #073c3b55",
+        "purpose": "Open mobile navigation only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "surface-transition",
+        "value": "180ms ease-out",
+        "purpose": "Color feedback; removed for reduced motion."
+      },
+      {
+        "name": "current-line",
+        "value": "600ms ease-out",
+        "purpose": "One reversible circuit-state cue."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-menu",
+        "value": "760px"
+      },
+      {
+        "name": "activity-stack",
+        "value": "900px"
+      },
+      {
+        "name": "topic-single-column",
+        "value": "699px"
+      },
+      {
+        "name": "topic-two-column",
+        "value": "1099px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Brass action for the next purposeful step.",
+      "html": "<button class=\"ds-primary\">Comienza a explorar →</button>",
+      "css": ".ds-primary{background:#e1b36a;color:#073c3b;padding:13px 23px;min-height:50px;border:1px solid transparent;border-radius:8px;font:700 15px/1.5 Manrope,sans-serif;cursor:pointer}.ds-primary:hover{background:#ecc485}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-nav a:focus-visible,.ds-choice:focus-within,.ds-card:focus-visible{outline:3px solid #ac7429;outline-offset:4px}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative or continuation.",
+      "html": "<button class=\"ds-secondary\">Entrar al laboratorio →</button>",
+      "css": ".ds-secondary{background:transparent;color:#073c3b;padding:13px 23px;min-height:50px;border:1px solid #75918b;border-radius:8px;font:700 15px/1.5 Manrope,sans-serif;cursor:pointer}.ds-secondary:hover{background:#e5eeea}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-nav a:focus-visible,.ds-choice:focus-within,.ds-card:focus-visible{outline:3px solid #ac7429;outline-offset:4px}"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "description": "Named destinations and explicit active location.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Secciones\"><a href=\"#inicio\" aria-current=\"page\">Inicio</a><a href=\"#aprende\">Aprende</a><a href=\"#laboratorio\">Laboratorio</a></nav>",
+      "css": ".ds-nav{display:flex;gap:25px;background:white;padding:20px;font:600 16px/1.5 'Source Sans 3',sans-serif}.ds-nav a{padding:10px 0;color:#4c6464;text-decoration:none}.ds-nav a[aria-current]{color:#073c3b;border-bottom:3px solid #b48239}.ds-nav a:hover{color:#12675f}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-nav a:focus-visible,.ds-choice:focus-within,.ds-card:focus-visible{outline:3px solid #ac7429;outline-offset:4px}"
+    },
+    {
+      "name": "Practice choice",
+      "kind": "input",
+      "description": "A native, labeled radio control with a generous click target.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"ds-answer\" value=\"2\"> <span>2 A</span></label>",
+      "css": ".ds-choice{display:flex;align-items:center;gap:10px;border:1px solid #d5e0db;border-radius:12px;min-height:64px;padding:12px 20px;color:#142e30;font:600 20px/1.5 'Source Sans 3',sans-serif;cursor:pointer}.ds-choice input{width:20px;height:20px;accent-color:#12675f}.ds-choice:hover,.ds-choice:has(:checked){background:#e6eeea;border-color:#12675f}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-nav a:focus-visible,.ds-choice:focus-within,.ds-card:focus-visible{outline:3px solid #ac7429;outline-offset:4px}"
+    },
+    {
+      "name": "Learning card",
+      "kind": "card",
+      "refersTo": "learning-card",
+      "description": "A schematic, a topic and a real next action.",
+      "html": "<a class=\"ds-card\" href=\"#aprende/vir\"><div class=\"ds-schematic\">V = I · R</div><h3>Voltaje, corriente y resistencia</h3><p>Relaciona tres magnitudes esenciales.</p><span>Explorar el tema →</span></a>",
+      "css": ".ds-card{display:block;max-width:330px;border:1px solid #d5e0db;border-radius:14px;overflow:hidden;color:#142e30;background:white;text-decoration:none;font:18px/1.65 'Source Sans 3',sans-serif}.ds-card h3,.ds-card p,.ds-card>span{display:block;margin:20px 24px}.ds-card h3{font:700 22px/1.35 Manrope,sans-serif}.ds-schematic{padding:35px 20px;background:#e6efee;text-align:center;font:700 32px/1.5 Manrope,sans-serif;color:#073c3b}.ds-card:hover{border-color:#12675f}.ds-card>span{color:#12675f;font-weight:600}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-nav a:focus-visible,.ds-choice:focus-within,.ds-card:focus-visible{outline:3px solid #ac7429;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Colección de descubrimientos",
+    "overview": "Colección de descubrimientos: a scientific collection brought into a digital learning space. Deep petrol frames the owner’s brass compass and vintage circuit imagery; light reading surfaces keep explanations and activities comfortable in a classroom setting.",
+    "keyCharacteristics": [
+      "Scientific objects, not generic technology decoration.",
+      "Clear teaching hierarchy and calm task surfaces.",
+      "Schematic media carries concepts; Lucide carries navigation/actions.",
+      "States describe what is actually available."
+    ],
+    "rules": [
+      {
+        "name": "The Reading Surface Rule",
+        "body": "Atmospheric imagery belongs to introductions; extended explanations sit on a calm, high-contrast ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest State Rule",
+        "body": "Local interactions never imply platform submission, stored progress or remote grading.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep educational explanations on high-contrast reading surfaces.",
+      "Do use the supplied circuit and compass imagery as identity anchors.",
+      "Do show missing resources and external-platform limitations explicitly.",
+      "Do preserve visible keyboard focus and reversible learning interactions."
+    ],
+    "donts": [
+      "Don't present local practice as a remote grade or submission.",
+      "Don't replace schematic information with decorative icon tiles.",
+      "Don't place atmospheric photography behind extended reading text."
+    ]
+  }
+}
