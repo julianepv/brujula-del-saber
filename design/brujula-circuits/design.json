@@ -1,0 +1,28 @@
+{
+  "title": "La Brújula del Saber · Circuitos eléctricos",
+  "brief": "Tres alternativas interactivas en español para Física de 12.º grado: comprender circuitos abiertos y cerrados, observar con PhET, practicar con orientación y reintento, autoevaluarse y preparar el cierre en Google Forms. Prototipos locales sin conexión a plataformas; recursos del docente pendientes de configurar.",
+  "feature": "odd/tasks/brujula-learning-journey.md",
+  "artboards": [
+    {
+      "file": "01-ruta-guiada.html",
+      "title": "Ruta guiada · recomendada",
+      "tradeoff": "La brújula lateral, el siguiente paso y el punto de orientación facilitan empezar sin perderse. La lectura se divide en etapas: orienta mejor, pero exige navegar para comparar contenidos alejados.",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "02-cuaderno-exploracion.html",
+      "title": "Cuaderno de exploración",
+      "tradeoff": "La lectura editorial continua y el esquema anotado favorecen comprender y volver sobre una idea. El margen invita a reflexionar; a cambio, el recorrido exige más desplazamiento y ofrece menos dirección paso a paso.",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "03-laboratorio-retos.html",
+      "title": "Laboratorio de retos",
+      "tradeoff": "El banco persistente y la secuencia predecir, observar y explicar priorizan experimentar y contrastar causas. El alto contraste destaca la acción; la doble columna es más densa y el móvil requiere recorrer banco y consigna en vertical.",
+      "width": 1440,
+      "height": 1000
+    }
+  ]
+}

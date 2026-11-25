@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1729">
+  <title>La Brújula del Saber · Laboratorio de retos</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0c1729; --surface: #14243b; --ink: #eef5ff; --muted: #b3c7e1; --line: #536b88; --blue: #76b1ff; --wash: #203a5d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    h1, h2, h3, p { margin: 0 0 16px; }
+    h1 { font-size: clamp(34px, 4vw, 56px); line-height: 1.08; letter-spacing: -.04em; }
+    h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.02em; }
+    h3 { font-size: 17px; }
+    h1, h2, h3 { text-wrap: balance; }
+    a { color: var(--blue); text-underline-offset: 4px; }
+    a:hover { color: white; text-decoration-thickness: 2px; }
+    button, input, textarea { font: inherit; }
+    button, .action, summary, nav a { min-height: 44px; touch-action: manipulation; }
+    button, .action { display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--blue); border-radius: 6px; padding: 11px 16px; background: transparent; color: var(--ink); font-weight: 650; cursor: pointer; text-decoration: none; }
+    button:hover, .action:hover { background: var(--wash); color: white; }
+    .primary { background: var(--blue); color: #08172d; }
+    .primary:hover { background: #aed0ff; color: #08172d; }
+    button:disabled { background: #293d58; color: #c1cddd; border-color: #7085a0; cursor: default; }
+    :focus-visible { outline: 3px solid #f6cf73; outline-offset: 4px; }
+    .skip { position: absolute; top: -100px; left: 20px; z-index: 5; padding: 12px; background: var(--surface); }
+    .skip:focus { top: 12px; }
+    .prototype { position: sticky; top: 0; z-index: 3; padding: 8px 20px; text-align: center; background: #1d3350; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .page { max-width: 1440px; margin: auto; padding: 0 48px; }
+    .masthead { padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; font-size: 18px; }
+    .brand svg { width: 34px; height: 34px; flex: 0 0 auto; }
+    .small { font-size: 13px; color: var(--muted); }
+    .eyebrow { font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 48px; align-items: end; padding: 28px 0 24px; }
+    .intro p { max-width: 65ch; }
+    .demo-progress { border-left: 2px solid var(--line); padding-left: 24px; }
+    progress { display: block; width: 100%; accent-color: var(--blue); height: 8px; margin: 12px 0; }
+    nav { border: 1px solid var(--line); border-radius: 8px; }
+    nav ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; margin: 0; }
+    nav li { min-width: 0; }
+    nav a { height: 100%; display: flex; align-items: center; gap: 12px; text-decoration: none; padding: 13px 16px; color: var(--muted); border: 2px solid transparent; border-radius: 6px; }
+    nav a:hover { background: var(--wash); }
+    nav a[aria-current="step"] { color: var(--ink); background: var(--wash); border-color: var(--blue); font-weight: 750; }
+    .step { color: var(--blue); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .location { font-size: 13px; color: var(--muted); margin: 20px 0 14px; }
+    .bench { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .experiment, .task-panel { min-width: 0; border: 1px solid var(--line); border-radius: 12px; }
+    .experiment { padding: 24px; background: #102038; }
+    .experiment-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .experiment-top h2 { font-size: 20px; }
+    .model-label { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+    figure { margin: 0; }
+    .diagram { background-image: linear-gradient(#20324b 1px, transparent 1px), linear-gradient(90deg, #20324b 1px, transparent 1px); background-size: 28px 28px; border-radius: 6px; }
+    svg#circuito { width: 100%; height: auto; display: block; color: #91bfff; }
+    .wire { stroke: currentColor; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .bulb { fill: #14243b; stroke: currentColor; stroke-width: 4; }
+    .rays { opacity: 0; }
+    [data-closed="true"] .bulb { fill: #f6d380; }
+    [data-closed="true"] .rays { opacity: 1; }
+    .diagram text { font: 18px system-ui, sans-serif; fill: #c3d9f5; }
+    .circuit-control { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+    #estado-circuito { margin: 14px 0 8px; font-size: 14px; font-weight: 650; }
+    figcaption { font-size: 12px; color: var(--muted); }
+    .method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .method strong { font-size: 14px; display: block; margin-bottom: 6px; }
+    .method p { font-size: 13px; color: var(--muted); margin: 0; }
+    .task-panel { padding: 24px; background: var(--surface); }
+    .stage-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .estimate { color: var(--muted); font-size: 13px; }
+    .task-panel p { font-size: 15px; }
+    .checkpoint { border-left: 3px solid var(--blue); background: #203a5d; padding: 14px 16px; margin: 18px 0; }
+    .checkpoint p { margin: 0; }
+    .resource { border-top: 1px solid var(--line); margin: 18px 0; padding-top: 8px; }
+    summary { cursor: pointer; font-size: 14px; font-weight: 650; padding: 8px 0; }
+    summary:hover { color: var(--blue); }
+    .resource p { font-size: 14px; margin: 10px 0; }
+    .pending { color: #f6d380; font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .review { font-size: 13px; font-weight: 500; }
+    .instructions { padding-left: 20px; font-size: 15px; }
+    .instructions li { margin: 10px 0; }
+    fieldset { padding: 0; margin: 20px 0; border: 0; min-width: 0; }
+    legend { font-size: 15px; font-weight: 650; margin-bottom: 12px; }
+    label.choice { display: flex; align-items: center; gap: 12px; padding: 12px; min-height: 50px; margin: 8px 0; border: 1px solid #7f96b4; border-radius: 6px; font-size: 14px; cursor: pointer; }
+    label.choice:hover, label.choice:has(input:checked) { border-color: var(--blue); background: #203a5d; }
+    input[type="radio"] { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--blue); }
+    .feedback { border-left: 3px solid var(--blue); background: #203a5d; padding: 14px; margin: 18px 0; }
+    label.notes { display: block; font-size: 14px; font-weight: 650; margin: 24px 0 8px; }
+    textarea { width: 100%; min-height: 110px; padding: 12px; resize: vertical; background: #0c1729; color: var(--ink); border: 1px solid #7f96b4; border-radius: 6px; }
+    [hidden] { display: none !important; }
+    main, section, h2 { scroll-margin-top: 90px; }
+    p, h1, h2, h3, label { overflow-wrap: anywhere; }
+    footer { margin: 28px 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    @media (max-width: 1100px) {
+      .page { padding: 0 28px; }
+      .intro { grid-template-columns: minmax(0, 1fr) 270px; gap: 24px; }
+      .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      nav a { padding: 12px 10px; gap: 7px; font-size: 14px; }
+      .method { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .page { padding: 0 18px; }
+      .masthead { flex-wrap: wrap; gap: 8px; }
+      .intro, .bench { grid-template-columns: minmax(0, 1fr); }
+      .demo-progress { padding-left: 16px; }
+      nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav a { padding: 12px; }
+      .experiment, .task-panel { padding: 18px; }
+      .method { grid-template-columns: 1fr; gap: 12px; }
+      .experiment-top { flex-wrap: wrap; }
+      .brand { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body data-layout="panels">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="prototype">Prototipo interactivo · sin conexión a plataformas</div>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 2 14 8v16l-14 8-14-8V10Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m21 8-10 12h7l-3 8 11-13h-8Z" fill="#76b1ff"/></svg><span>La Brújula del Saber</span></div>
+      <span class="small">Laboratorio de retos / Física · 12.º grado</span>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <header class="intro">
+        <div><p class="eyebrow">Reto 01 · Circuitos eléctricos básicos</p><h1>Un corte cambia todo.</h1><p>Predice qué pasará. Prueba el interruptor. Explica la causa. Tu misión: relacionar un circuito cerrado con la corriente y la luz.</p></div>
+        <div class="demo-progress"><strong class="small" id="progreso-texto" aria-live="polite">0 de 5 etapas revisadas · demo local</strong><progress id="progreso" max="5" value="0" aria-label="Etapas revisadas en esta demo"></progress><p class="small">Tiempo total estimado: 27 min.<br>Marca lo revisado; al recargar se reinicia. No se guarda ni se envía.</p></div>
+      </header>
+      <nav aria-label="Ruta del laboratorio"><ol>
+        <li><a id="nav-concepto" href="#concepto" aria-current="step"><span class="step">01</span> Comprender</a></li>
+        <li><a id="nav-observacion" href="#observacion"><span class="step">02</span> Observar</a></li>
+        <li><a id="nav-practica" href="#practica"><span class="step">03</span> Practicar</a></li>
+        <li><a id="nav-autoevaluacion" href="#autoevaluacion"><span class="step">04</span> Autoevaluarte</a></li>
+        <li><a id="nav-cierre" href="#cierre"><span class="step">05</span> Cerrar</a></li>
+      </ol></nav>
+      <p class="location" id="ubicacion">Etapa 1 de 5 · Comprender</p>
+      <div class="bench">
+        <div class="experiment">
+          <div class="experiment-top"><h2>Banco de pruebas</h2><span class="model-label">Modelo local · no PhET</span></div>
+          <figure>
+            <div class="diagram">
+              <svg id="circuito" data-closed="false" viewBox="0 0 600 300" role="img" aria-labelledby="diagrama-titulo diagrama-desc">
+                <title id="diagrama-titulo">Circuito de prueba con interruptor abierto o cerrado</title>
+                <desc id="diagrama-desc">Pila a la izquierda, interruptor arriba y bombilla a la derecha. El botón conecta la palanca, cambia la luz y anuncia el estado.</desc>
+                <path class="wire" d="M80 155V105H240 M320 105H500V145 M500 205V245H80V205"/>
+                <path class="wire" d="M56 165H104 M65 190H95 M80 155V165 M80 190V205"/>
+                <text x="25" y="151">+</text><text x="28" y="211">−</text>
+                <circle cx="240" cy="105" r="6" fill="currentColor"/><circle cx="320" cy="105" r="6" fill="currentColor"/>
+                <line id="palanca" class="wire" x1="240" y1="105" x2="320" y2="69"/>
+                <circle class="bulb" cx="500" cy="175" r="30"/>
+                <path class="wire" d="m480 155 40 40 m0-40-40 40"/>
+                <g class="rays" stroke="#f6d380" stroke-width="4"><path d="M500 126V112 M500 238V224 M451 175H437 M563 175H549 M465 140 455 130 M535 210 545 220"/></g>
+                <text x="50" y="278">Pila</text><text x="222" y="44">Interruptor</text><text x="452" y="278">Bombilla</text>
+                <text x="185" y="211">Cable de retorno a la pila</text>
+              </svg>
+            </div>
+            <div class="circuit-control"><button class="primary" id="interruptor" type="button" aria-pressed="false">Cerrar interruptor</button><span class="small">Una variable: la continuidad</span></div>
+            <p id="estado-circuito" aria-live="polite">Circuito abierto · bombilla apagada · corriente interrumpida</p>
+            <figcaption>Modelo cualitativo simplificado: pila, conductores y bombilla en un lazo. No muestra mediciones ni actividad de plataformas.</figcaption>
+          </figure>
+          <div class="method"><div><strong>1 / Predice</strong><p>¿Qué pasará con la luz si unes los contactos?</p></div><div><strong>2 / Observa</strong><p>Cierra y vuelve a abrir. Compara ambos estados.</p></div><div><strong>3 / Explica</strong><p>Relaciona la luz con el camino de la corriente.</p></div></div>
+          <label class="notes" for="notas">Tu explicación provisional · opcional</label>
+          <textarea id="notas" name="explicacion" autocomplete="off" aria-describedby="notas-ayuda" placeholder="Al cerrar el interruptor, la bombilla…"></textarea>
+          <p class="small" id="notas-ayuda">Escribe para pensar. Este texto solo queda en la página abierta; no se guarda, evalúa ni envía.</p>
+        </div>
+        <article class="task-panel" aria-label="Consigna de la etapa">
+          <section id="concepto" data-stage="concepto" aria-labelledby="titulo-concepto">
+            <div class="stage-meta"><span class="eyebrow">01 · Preparar la idea</span><span class="estimate">Tiempo estimado: 5 min</span></div>
+            <h2 id="titulo-concepto" tabindex="-1">Antes de tocar el interruptor</h2>
+            <p>La pila aporta energía; los cables permiten un camino entre sus polos a través de la bombilla. Sin un camino continuo, no hay corriente en este lazo.</p>
+            <div class="checkpoint"><h3>Regla del reto</h3><p>Conserva las mismas piezas. Cambia solo el interruptor para reconocer la causa del cambio.</p></div>
+            <details class="resource"><summary>Canva, Genially, video e imagen · instrucciones</summary><p>Propósito: reconocer fuente, conductores, interruptor y receptor en una presentación Canva o Genially; seguir el recorrido en un video y comparar estados en una imagen.</p><p class="pending">Enlace del docente pendiente para Canva, Genially, video e imagen.</p><p>Mientras tanto, identifica las piezas en el banco local y predice si encenderá con la palanca abierta. La bombilla transforma energía en luz y calor, no consume corriente.</p></details>
+            <div class="actions"><a class="action primary" href="#observacion">Preparar mi predicción →</a><button class="review" id="revisar-concepto" data-complete="concepto" type="button">Marcar como revisado</button></div>
+          </section>
+          <section id="observacion" data-stage="observacion" aria-labelledby="titulo-observacion" hidden>
+            <div class="stage-meta"><span class="eyebrow">02 · Predice y observa</span><span class="estimate">Tiempo estimado: 8 min</span></div>
+            <h2 id="titulo-observacion" tabindex="-1">Pon tu predicción a prueba</h2>
+            <ol class="instructions"><li><strong>Predice:</strong> escribe qué ocurrirá al cerrar el interruptor y por qué.</li><li><strong>Observa:</strong> usa el botón del banco local y compara los estados. Después repite en PhET con pila, cables, interruptor y bombilla en un lazo.</li><li><strong>Explica:</strong> ¿coincidió tu predicción? Relaciona la luz con la continuidad, sin cambiar las demás piezas.</li></ol>
+            <details class="resource" open><summary>PhET · instrucciones del laboratorio virtual</summary><p>Propósito: contrastar tu explicación en el simulador de circuitos de corriente continua y observar las cargas.</p><p class="pending">Enlace del docente pendiente · PhET.</p><p>El banco local permite ensayar la relación abierto/cerrado. No confirma una sesión en PhET ni sustituye sus herramientas de exploración.</p></details>
+            <div class="checkpoint"><h3>Observación clave</h3><p>Con la pila aún conectada, ¿qué impide circular a la corriente cuando abres la palanca?</p></div>
+            <div class="actions"><a class="action primary" href="#practica">Explicar con una respuesta →</a><button class="review" id="revisar-observacion" data-complete="observacion" type="button">Marcar como revisado</button></div>
+          </section>
+          <section id="practica" data-stage="practica" aria-labelledby="titulo-practica" hidden>
+            <div class="stage-meta"><span class="eyebrow">03 · Explica y revisa</span><span class="estimate">Tiempo estimado: 5 min</span></div>
+            <h2 id="titulo-practica" tabindex="-1">¿Qué explica el encendido?</h2>
+            <p>Usa la evidencia del banco. Esta pregunta local da pistas, no puntos ni resultados externos.</p>
+            <fieldset aria-describedby="retroalimentacion"><legend>Con pila, cables y bombilla en buen estado, ¿cuándo enciende la bombilla?</legend>
+              <label class="choice"><input id="respuesta-cerrado" name="respuesta" type="radio" value="cerrado" autocomplete="off">Cuando el interruptor cierra el camino completo.</label>
+              <label class="choice"><input id="respuesta-abierto" name="respuesta" type="radio" value="abierto" autocomplete="off">Cuando el interruptor deja una separación.</label>
+              <label class="choice"><input id="respuesta-sin-pila" name="respuesta" type="radio" value="sin-pila" autocomplete="off">Cuando quito la pila, pero dejo los cables unidos.</label>
+            </fieldset>
+            <div class="actions"><button class="primary" id="comprobar" type="button">Comprobar respuesta</button><button id="reintentar" type="button" hidden>Volver a intentar</button></div>
+            <p class="feedback" id="retroalimentacion" aria-live="polite">Elige una opción. Si lo necesitas, recibirás una pista y un nuevo intento.</p>
+            <details class="resource"><summary>Wayground · instrucciones de práctica</summary><p>Propósito: responder preguntas formativas del docente, leer la orientación y reintentar con una idea mejor.</p><p class="pending">Enlace del docente pendiente · Wayground.</p><p>La pregunta del banco es independiente. No es una interfaz de Wayground y no produce resultados de esa plataforma.</p></details>
+            <div class="actions"><a class="action primary" href="#autoevaluacion">Revisar mi confianza →</a><a class="action" href="#observacion">Revisar observación</a><button class="review" id="revisar-practica" data-complete="practica" type="button">Marcar como revisado</button></div>
+          </section>
+          <section id="autoevaluacion" data-stage="autoevaluacion" aria-labelledby="titulo-autoevaluacion" hidden>
+            <div class="stage-meta"><span class="eyebrow">04 · Reconoce tu avance</span><span class="estimate">Tiempo estimado: 3 min</span></div>
+            <h2 id="titulo-autoevaluacion" tabindex="-1">Tu explicación, ¿ya se sostiene?</h2>
+            <p>Vuelve a tu texto provisional. ¿Habla del camino y de la corriente, o solo de la luz?</p>
+            <fieldset aria-describedby="orientacion"><legend>¿Cómo te sientes al explicar por qué se apaga la bombilla?</legend>
+              <label class="choice"><input id="confianza-apoyo" name="confianza" type="radio" value="apoyo" autocomplete="off">Necesito volver a la idea del camino.</label>
+              <label class="choice"><input id="confianza-practicando" name="confianza" type="radio" value="practicando" autocomplete="off">Lo veo al observar, pero me cuesta explicarlo.</label>
+              <label class="choice"><input id="confianza-listo" name="confianza" type="radio" value="listo" autocomplete="off">Puedo explicar el cambio y su causa.</label>
+            </fieldset>
+            <button class="primary" id="orientarme" type="button">Recibir orientación</button>
+            <p class="feedback" id="orientacion" aria-live="polite">Tu confianza no es una nota. Elige una opción para decidir tu siguiente paso.</p>
+            <div class="actions"><a class="action primary" href="#cierre">Preparar el cierre →</a><a class="action" href="#concepto">Revisar el concepto</a><button class="review" id="revisar-autoevaluacion" data-complete="autoevaluacion" type="button">Marcar como revisado</button></div>
+          </section>
+          <section id="cierre" data-stage="cierre" aria-labelledby="titulo-cierre" hidden>
+            <div class="stage-meta"><span class="eyebrow">05 · Comunica la causa</span><span class="estimate">Tiempo estimado: 6 min</span></div>
+            <h2 id="titulo-cierre" tabindex="-1">Del reto a la explicación final</h2>
+            <p>Prepara un dibujo abierto y otro cerrado. Explica cómo una sola interrupción cambia la corriente en todo el lazo y el estado de la bombilla.</p>
+            <details class="resource" open><summary>Google Forms · instrucciones de evaluación final</summary><p>Propósito: entregar al docente tu explicación, reconocer componentes y justificar una observación.</p><p class="pending">Enlace del docente pendiente · Google Forms.</p><p>Cuando se comparta el enlace, completa el formulario y envía allí. Este banco no entrega respuestas, no confirma envíos ni muestra resultados de Google Forms.</p></details>
+            <div class="checkpoint"><h3>Comprueba tu argumento</h3><p>Incluye fuente de energía, continuidad del camino y corriente. Revisa la práctica si necesitas una explicación. No hay etapas bloqueadas.</p></div>
+            <div class="actions"><a class="action primary" href="#practica">Revisar mi argumento</a><button class="review" id="revisar-cierre" data-complete="cierre" type="button">Marcar como revisado</button></div>
+          </section>
+        </article>
+      </div>
+      <footer>Demostración local, no resultados de Wayground ni Google Forms · sin identidad del estudiante · puedes visitar todas las etapas sin completar plataformas.</footer>
+    </main>
+  </div>
+  <script>
+    // State belongs to this offline page and is discarded when it reloads.
+    const stages = ['concepto', 'observacion', 'practica', 'autoevaluacion', 'cierre'];
+    const labels = ['Comprender', 'Observar', 'Practicar', 'Autoevaluarte', 'Cerrar'];
+    const byId = id => document.getElementById(id);
+    const reviewed = new Set();
+    function updateProgress() {
+      byId('progreso').value = reviewed.size;
+      byId('progreso-texto').textContent = `${reviewed.size} de 5 etapas revisadas · demo local`;
+    }
+    function showStage(moveFocus = true) {
+      const requested = window.location.hash.slice(1);
+      if (requested === 'contenido') {
+        if (moveFocus) byId('contenido').focus();
+        return;
+      }
+      const current = stages.includes(requested) ? requested : stages[0];
+      const index = stages.indexOf(current);
+      for (const stage of stages) {
+        byId(stage).hidden = stage !== current;
+        const link = byId('nav-' + stage);
+        if (stage === current) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      }
+      byId('ubicacion').textContent = `Etapa ${index + 1} de 5 · ${labels[index]}`;
+      if (moveFocus) byId('titulo-' + current).focus();
+    }
+    for (const button of document.querySelectorAll('[data-complete]')) {
+      button.addEventListener('click', () => {
+        reviewed.add(button.dataset.complete);
+        button.textContent = 'Revisado en esta demo';
+        button.disabled = true;
+        updateProgress();
+      });
+    }
+    window.addEventListener('hashchange', () => showStage());
+    updateProgress();
+    showStage(false);
+
+    let closed = false;
+    function renderCircuit() {
+      byId('circuito').setAttribute('data-closed', String(closed));
+      byId('palanca').setAttribute('y2', closed ? '105' : '69');
+      byId('interruptor').setAttribute('aria-pressed', String(closed));
+      byId('interruptor').textContent = closed ? 'Abrir interruptor' : 'Cerrar interruptor';
+      byId('estado-circuito').textContent = closed
+        ? 'Circuito cerrado · bombilla encendida · corriente en el lazo'
+        : 'Circuito abierto · bombilla apagada · corriente interrumpida';
+    }
+    byId('interruptor').addEventListener('click', () => { closed = !closed; renderCircuit(); });
+    renderCircuit();
+
+    const answers = [...document.querySelectorAll('[name="respuesta"]')];
+    const feedback = byId('retroalimentacion');
+    let attempts = 0;
+    let waitingForRetry = false;
+    let finished = false;
+    for (const answer of answers) {
+      answer.addEventListener('change', () => {
+        if (!waitingForRetry && !finished) byId('comprobar').disabled = false;
+      });
+    }
+    byId('comprobar').addEventListener('click', () => {
+      if (waitingForRetry || finished) return;
+      const selected = answers.find(answer => answer.checked);
+      if (!selected) {
+        feedback.textContent = 'Elige una respuesta antes de comprobar.';
+        answers[0].focus();
+        return;
+      }
+      attempts += 1;
+      byId('comprobar').disabled = true;
+      for (const answer of answers) answer.disabled = true;
+      if (selected.value === 'cerrado') {
+        feedback.textContent = '¡Bien razonado! Con el interruptor cerrado hay un camino continuo: circula corriente y la bombilla enciende. Sigue a la autoevaluación y explica esta relación con tus palabras.';
+        finished = true;
+      } else if (attempts === 1) {
+        feedback.textContent = 'Todavía no. Pista: sigue el cable desde un polo de la pila. ¿La separación del interruptor permite volver al otro polo? Vuelve a intentarlo.';
+        waitingForRetry = true;
+        byId('reintentar').hidden = false;
+      } else {
+        feedback.textContent = 'Vamos paso a paso: la pila aporta energía, pero solo un camino cerrado permite la corriente. Al abrir el interruptor, la bombilla se apaga. Revisa la observación y después continúa a la autoevaluación; no hay calificación en esta demo.';
+        finished = true;
+      }
+    });
+    byId('reintentar').addEventListener('click', () => {
+      if (!waitingForRetry) return;
+      waitingForRetry = false;
+      byId('reintentar').hidden = true;
+      for (const answer of answers) { answer.checked = false; answer.disabled = false; }
+      byId('comprobar').disabled = true;
+      feedback.textContent = 'Elige de nuevo; puedes revisar el circuito antes de responder.';
+      answers[0].focus();
+    });
+    const confidence = [...document.querySelectorAll('[name="confianza"]')];
+    const guidance = {
+      apoyo: 'Puedes avanzar a tu ritmo. Vuelve a Comprender y recorre el cable con el dedo; después abre y cierra el interruptor en el esquema local.',
+      practicando: 'Vas construyendo la idea. Repite la observación y explica por qué una interrupción apaga la bombilla antes del cierre.',
+      listo: 'Buen punto de partida. Antes del formulario final, explica sin mirar cómo cambian la corriente y la bombilla al abrir el interruptor.'
+    };
+    byId('orientarme').addEventListener('click', () => {
+      const selected = confidence.find(choice => choice.checked);
+      byId('orientacion').textContent = selected ? guidance[selected.value]
+        : 'Selecciona cómo te sientes para recibir una orientación.';
+      if (!selected) confidence[0].focus();
+    });
+  </script>
+</body>
+</html>
