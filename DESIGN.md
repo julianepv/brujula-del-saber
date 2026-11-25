@@ -133,30 +133,43 @@ The open/closed switch has a reversible action, pressed state, matching lamp geo
 Sources: src/portal/portal.css, src/portal/topics/topics.css, src/portal/activities/activity.css and their React components. Surface-specific composition remains in .impeccable/surfaces/portal.md.
 
 ## La corriente: reviewable motion pilot
-One spacious photographic/scientific composition extends Colección de descubrimientos. The existing circuit-hero.webp is the principal material scene: copper conductors, brass contacts and warm light within a deep-petrol chassis. Manrope and Source Sans 3 remain unchanged. The first full-width Aprende entry is an experiment, not an anchor wrapping buttons; its separate named lesson link remains available. The same CurrentExperience is reused in the corriente lesson. Other lessons are preserved; this is not approval to redesign the remaining five.
+The approved local evolution replaces the photo-led pilot with a genuine procedural Three.js / React Three Fiber apparatus. It extends Colección de descubrimientos, not the other five lessons. A horizontal battery, copper conductors, brass contacts, a pivoting knife switch and a shaped glass lamp occupy one petrol bench. Rounded edges, slotted/knurled fasteners, a screw socket, internal supports and coiled filament provide inspectable geometry. Manrope and Source Sans 3, all six named lesson links and the shared CurrentExperience on the corriente detail remain unchanged. Native HTML carries all explanations and controls; the canvas is not the only source of information.
 
-The photograph is a fixed reference, explicitly labeled as not responding to the model's switch. The separate accurate circuit starts open and unlit. Closing it reveals conventional current from + to − in the external circuit, with markers completing the loop through the source and lamp. Electron motion in metallic wires is opposite; the lamp transforms energy, not electrons. The qualifier “Modelo, no velocidad real” prevents a speed claim. Static arrows preserve direction without animation.
+### Pilot materials and provenance
+- Petrol chassis `#124744` and tabletop `#042123` carry the physical bench; the reserved stage/loading ground is `#082e30`.
+- Copper `#bc7248` is the conducting wire (metalness .9, roughness .24); brass `#c7a366` owns contacts, caps and socket (.85/.28).
+- Bakelite `#131e1b` grounds the switch handle and lamp base; steel `#a7b7ad` carries internal supports and battery terminals.
+- Restrained physical glass uses transmission 1, opacity 1, IOR 1.46 and thickness .015. The filament emits warm `#ffae3d`; one unshadowed local light illuminates nearby surfaces only after contact. These are illustrative material settings, not measured physical properties.
+- Geometry, wire paths, bulb profile and battery marking texture are authored in code. The installed Three/Fiber packages are reused; no external model, HDR, font, texture/CDN fetch or new dependency. A local RoomEnvironment/PMREM supplies reflections.
+
+The apparatus starts open and dark. “Cerrar interruptor” is the first action; the physical blade closes its gap and the lamp responds. “Mostrar corriente” independently enables an explanatory layer: arrows complete the path through source, lamp and switch, rather than continuously animating the default scene. Conventional current is + to − externally; electrons in metallic wires move oppositely and are not consumed. “Modelo, no velocidad real” qualifies the demonstration. “Ver esquema técnico” reveals the responsive technical model; “Ver fotografía de referencia” reveals the supplied, explicitly fixed WebP. The photograph is not permanently stacked above the new scene.
 
 ### Motion timeline
 | Element | Role | Starts | Duration | Motion | Relationship |
 | --- | --- | --- | --- | --- | --- |
-| Conventional-current markers | Lead | Explicit close, only on-screen/visible with motion allowed | 7.2s/lap, linear | WAAPI transform around complete loop | Together with electrical state, never a lamp-start delay |
-| Model lamp | Support | Close | 180ms | CSS opacity | Together with flow; immediately off on opening |
-| Switch blade | Support | Switch action | 180ms | Interruptible CSS rotation, cubic-bezier(0.23,1,0.32,1) | Together with lamp |
-| Pointer button press | Support | Press | 120ms | Scale .98, same ease-out | Immediate feedback, not a sequence |
-| Photo, chassis, title, explanations, arrows, status | Static | Initial render/state change | Immediate | None | Stable reading anchors |
+| Physical switch blade | Lead | Pointer switch action | 180ms | Finite, interruptible cubic ease-out rotation | Makes or breaks the contact; no camera movement |
+| Filament and nearby warm light | Support | Blade reaches contact | Immediate | Emission/light state | Cause and effect; opening extinguishes immediately |
+| Optional conventional-current arrows | Lead within explanatory layer | Explicit “Mostrar corriente”, closed circuit, visible tab/stage, unpaused and motion allowed | 7.2s/lap, linear model time | Three object transforms; WAAPI in the disclosed diagram | Only the chosen teaching layer circulates |
+| Pointer button press | Support | Press | 120ms | CSS scale .98, cubic-bezier(0.23,1,0.32,1) | Immediate feedback, not a sequence |
+| Camera, chassis, title, reading, reference photo, status | Static | Initial render/state change | Immediate | None | Stable anchors; status never waits on animation |
 
-No decorative entrance or idle loop. Keyboard state changes have no transition delay. User pause freezes the markers without opening the circuit; reopening immediately stops current and illumination. IntersectionObserver, visibilitychange and live motion-preference listeners control playback and are cleaned up on unmount. Reduced motion shows static arrows, lamp state and announced text, with no circulating markers. No animation library, per-frame React updates, image duplication, or global CSS changes. The existing WebP has intrinsic dimensions and a reserved scene; no heavy new resources are loaded.
+Keyboard activation and reduced motion apply the physical state immediately and retain static directional arrows when the explanatory layer is selected. Pause freezes movement without opening the circuit; the lamp remains lit. There is no decorative entrance, orbit/drag interaction, camera transition, autoplay or idle loop, and no per-frame React state update.
+
+### Loading, fallback and limits
+The scene module is dynamically imported with React.lazy/Suspense only within 240px of the stage. Reserved stage height is 340px on mobile and clamp(340px,42vw,520px) otherwise. Loading copy remains until the renderer completes its first scene render; HTML controls and reading do not depend on the canvas. A Canvas error boundary handles initialization errors; WebGL context loss is terminal for that mounted pilot, with no automatic GPU retry. Both failures show the honestly labeled static photograph, the open technical disclosure and the same native state/current/pause controls.
+
+Canvas uses frameloop='demand': invalidate only for a finite switch transition, a necessary resize/state update or enabled visible current. Stage IntersectionObserver, document visibility and live reduced-motion listeners gate work. DPR is capped at 1.25 on mobile and 1.5 otherwise; one directional shadow map is 512/1024 respectively, with one additional unshadowed lamp light. Local environment resolution is 128; no postprocessing or bloom. Observers/listeners/WAAPI animations are removed on unmount; custom rounded geometries, battery texture, PMREM target, room and generator are disposed, while Fiber owns scene meshes/materials/renderer teardown.
+
+Browser captures use Chromium ANGLE SwiftShader: useful for geometry, material/state and responsive review, not mobile performance claims. The clean procedural result is more stylized than the supplied photograph; photographic parity, physical-device frame times, real OS hidden-tab behavior and screen-reader listening remain unverified. The new 3D verification command and the final focused regression command encountered 30s timeouts; neither is automatically retried. Test instrumentation is being repaired before requesting explicit authorization for one new bounded verification. Passing fallback checks are not proof of a rendered apparatus. A separate parent cold-load diagnostic captured the final 1440px open apparatus after approximately five seconds without runtime errors; earlier responsive captures include prior material/loading iterations and are not a complete final visual sign-off. Production output keeps the 3D scene in a separate 931.70kB chunk (247.29kB gzip); Vite reports its size warning, which is not evidence of a measured device frame rate.
 
 ### Audit: before / after / why
 | Before | After | Why |
 | --- | --- | --- |
-| Six similarly weighted schematic covers | One photographic pilot leads; five existing entries remain | Spend visual ambition on one reviewable learning experience |
-| Current schematic only illustrates a statement | Reversible switch, complete-loop markers, lamp and announced status | Make cause, path and result observable |
-| Hero photograph only on Inicio | Reference apparatus accompanies a distinct stateful model | Deepen material identity without pretending the photograph changes |
-| No independent movement control in the current lesson | Pause/resume leaves electrical state intact | Separate visual comfort from the scientific experiment |
-| Potential motion without viewport lifecycle | Visibility/preference gates and cleanup | Avoid unnecessary work and preserve a meaningful reduced-motion view |
-| Uniform card navigation pattern | Native action buttons plus “Explorar La corriente” link | Preserve keyboard semantics and all six named destinations |
+| Large fixed photograph above a separate model | Stateful 3D bench leads; photo is a disclosed reference/fallback | The object itself now demonstrates contact and illumination |
+| Default continuously moving current on close | Student chooses the current layer and can independently pause | Preserve a calm apparatus and separate comfort from electrical state |
+| Schematic always competes with primary image | Native technical disclosure, automatically open on GPU failure | Keep scientific explanation available without duplicating the cover |
+| Photo could be mistaken for the responding lamp | Actual blade, filament and local light respond; reference remains labeled | Honest visual and announced states |
+| Lightweight photo/WAAPI-only resource profile | Viewport-lazy, demand-rendered GPU scene with terminal static fallback | Bound the extra cost and keep the lesson usable without WebGL |
 
 ### Opportunities after human approval (not implemented)
 - Componentes: inspect the source, resistor, switch and lamp independently; connect each physical part to its symbol and role.
@@ -168,4 +181,4 @@ No decorative entrance or idle loop. Keyboard state changes have no transition d
 ### Resource truth and review boundary
 The active resources configuration contains six blank Genially URLs (one per topic), a blank Wayground URL and a blank Google Forms URL. Canva has no configuration entry. Real teacher URLs/embed codes are still required; no URLs, integrations, submissions or grades were fabricated. The existing configured, explicitly loaded PhET embed is unchanged.
 
-S1 is applied to this pilot; S2 delivers only La corriente, with five components pending human approval. S5 covers scoped responsive behavior, native keyboard controls, pressed states, visible focus, reduced motion, reserved image space and playback suspension. S6 is followed through audit documentation, working pilot, actual browser captures, lint and build; extension and publishing remain gated. Real-device frame-time profiling, assistive-technology listening and native independent review are not claimed by browser checks. The parent owns the review disposition and any further work. Surface contract: .impeccable/surfaces/current-experience.md.
+S1 is applied to this pilot; S2 delivers only La corriente, with five components pending human approval. S5 covers scoped responsive behavior, native keyboard controls, pressed states, visible focus, reduced motion, reserved stage/image space, lazy 3D loading, demand rendering and static fallback. S6 is followed through audit documentation, working pilot, actual browser captures, lint and build; extension and publishing remain gated. Real-device frame-time profiling, assistive-technology listening and native independent review are not claimed by browser checks. The parent owns the review disposition and any further work. Surface contract: .impeccable/surfaces/current-experience.md.
