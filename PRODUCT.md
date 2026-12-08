@@ -3,28 +3,24 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-web
+Web.
 
 ## Users
-Spanish-speaking students in duodécimo grado (educación media), confirmed by the owner.
+Spanish-speaking twelfth-grade physics students (educación media).
 
 ## Product Purpose
-Help students understand electrical circuits by learning concepts, experimenting, practicing with feedback and completing an evaluation.
+Provide a clear starting point for Classical Mechanics, with space to publish lessons, experiments, practice and assessments over time.
 
 ## Operating Context
-Five destinations: Inicio, Aprende, Laboratorio, Práctica, Evaluación. Six learning topics: La corriente; Componentes; Abierto y Cerrado; V, I, R (Voltaje, Corriente y Resistencia); Conductores; Series y Paralelos.
+Five destinations: Inicio, Aprende, Laboratorio, Práctica and Evaluación. Inicio establishes the topic and links to the rest of the course. The other four sections are intentionally empty until their material is ready.
 
 ## Capabilities and Constraints
-React, TypeScript and Tailwind. Reusable components. Embedded Genially, PhET Interactive, Wayground and Google Forms within the portal. Missing final URLs must be explicitly marked placeholders, never invented assignments or submissions. No publishing or Cloudflare deployment.
+React, TypeScript and Vite. The current portal does not publish course activities, embed third-party resources, collect submissions, or display grades.
 
 ## Brand Commitments
-Keep the name “La Brújula del Saber”. Use owner-provided logo.png and Circuito vintage de lámpara y batería.png. Complete graphical restructuring is authorized. Related illustrations and iconography are welcome.
-
-## Evidence on Hand
-Two owner-provided raster images at the project root; existing local circuit and practice demonstrations. No final teacher-owned resource URLs found in the current implementation.
+Keep the name and compass mark of La Brújula del Saber. Use the owner-provided `fisica-encabezado.webp` as the cover for Classical Mechanics.
 
 ## Product Principles
-- Explain before asking students to act.
-- Separate conceptual learning, exploration, practice and evaluation.
-- Be truthful about pending resources and external-platform results.
-- Preserve continuity across desktop, tablet and mobile.
+- Give each destination a clear, distinct purpose.
+- Show an honest empty state rather than examples that look like assigned work.
+- Preserve access through keyboard, touch and direct links across screen sizes.

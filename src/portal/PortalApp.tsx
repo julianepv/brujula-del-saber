@@ -1,31 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, ChevronRight, Menu, X } from 'lucide-react'
-import { LearnPage } from './topics/LearnPage'
-import { ActivityPage } from './activities/ActivityPage'
+import { Menu, X } from 'lucide-react'
 import { HomePage } from './HomePage'
-import { learningStops } from './navigation'
+import { SectionPage } from './SectionPage'
+import { navigation } from './navigation'
 import './portal.css'
 
-const navigation = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'aprende', label: 'Aprende' },
-  { id: 'laboratorio', label: 'Laboratorio' },
-  { id: 'practica', label: 'Práctica' },
-  { id: 'evaluacion', label: 'Evaluación' },
-] as const
-
 type Section = typeof navigation[number]['id']
-const legacyRoutes: Record<string, string> = {
-  concepto: 'aprende/abierto-cerrado', observacion: 'laboratorio',
-  autoevaluacion: 'evaluacion', cierre: 'evaluacion',
-  comprender: 'aprende/abierto-cerrado', observar: 'laboratorio',
-  practicar: 'practica', autoevaluarte: 'evaluacion', cerrar: 'evaluacion',
+const sectionIds = new Set<string>(navigation.map(({ id }) => id))
+const legacyRoutes: Record<string, Section> = {
+  concepto: 'aprende', comprender: 'aprende', observacion: 'laboratorio', observar: 'laboratorio',
+  autoevaluacion: 'evaluacion', autoevaluarte: 'evaluacion', cierre: 'evaluacion', cerrar: 'evaluacion',
+  practicar: 'practica',
 }
 
-function readRoute(hash: string) {
+function readRoute(hash: string): { section: Section } {
   const path = hash.replace(/^#\/?/, '') || 'inicio'
-  const [section, topicId] = (legacyRoutes[path] || path).split('/')
-  return { section, topicId }
+  const [requested] = path.split('/')
+  const section = legacyRoutes[requested] || (sectionIds.has(requested) ? requested as Section : 'inicio')
+  return { section }
 }
 
 export function PortalApp() {
@@ -34,7 +26,7 @@ export function PortalApp() {
   const mainRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const hasNavigated = useRef(false)
-  const { section, topicId } = readRoute(hash)
+  const { section } = readRoute(hash)
 
   useEffect(() => {
     const navigate = () => {
@@ -57,11 +49,11 @@ export function PortalApp() {
   function renderPage() {
     switch (section) {
       case 'inicio': return <HomePage />
-      case 'aprende': return <LearnPage key={topicId || 'index'} topicId={topicId} />
+      case 'aprende':
       case 'laboratorio':
       case 'practica':
-      case 'evaluacion': return <ActivityPage key={section} section={section} />
-      default: return <div className="portal-container not-found"><h1>Busquemos otra dirección.</h1><p>Esta página no está en nuestra ruta. Puedes volver al inicio o explorar los temas de electricidad.</p><a className="portal-button" href="#inicio">Volver al inicio <ArrowRight size={18} /></a></div>
+      case 'evaluacion': return <SectionPage key={section} section={section} />
+      default: return <HomePage />
     }
   }
 
@@ -78,19 +70,14 @@ export function PortalApp() {
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
           <nav id="portal-navigation" aria-label="Navegación principal" className={menuOpen ? 'portal-nav is-open' : 'portal-nav'} onKeyDown={event => { if (event.key === 'Escape') { setMenuOpen(false); menuButtonRef.current?.focus() } }}>
-            {navigation.map(item => <a key={item.id} href={`#${item.id}`} aria-current={section === item.id ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
+            {navigation.map(item => <a key={item.id} href={`#${item.id}`} aria-current={section === item.id ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{item.title}</a>)}
           </nav>
-          <div className="portal-grade"><BookOpen size={18} aria-hidden="true" /><span>Física · 12.º</span></div>
+          <div className="portal-grade">Física · 12.º</div>
         </div>
       </header>
       <main id="contenido" ref={mainRef} tabIndex={-1}>{renderPage()}</main>
       <footer className="portal-footer">
-        <div className="portal-container footer-top">
-          <div><a className="portal-brand footer-brand" href="#inicio"><img src="/images/compass-logo.webp" alt="" width="48" height="48" /><span>La Brújula<span>del Saber</span></span></a><p>La curiosidad marca el rumbo.<br />El conocimiento abre el camino.</p></div>
-          <div className="footer-links"><h2>Sigue explorando</h2>{learningStops.map(stop => <a key={stop.id} href={`#${stop.id}`}>{stop.title}<ChevronRight size={15} /></a>)}</div>
-          <div className="footer-note"><h2>Aprender es conectar.</h2><p>Un espacio educativo para comprender la electricidad, experimentar y construir tus propias explicaciones.</p><span>Educación media · Duodécimo grado</span></div>
-        </div>
-        <div className="portal-container footer-bottom"><span>La Brújula del Saber · Portal educativo</span><span>Explora con curiosidad. Experimenta con cuidado.</span></div>
+        <div className="portal-container footer-bottom"><span>La Brújula del Saber · Mecánica Clásica</span><span>Física · Duodécimo grado</span></div>
       </footer>
     </div>
   )

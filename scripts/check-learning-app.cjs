@@ -43,11 +43,35 @@ function test(name, run) {
   console.log(`PASS ${count}: ${name}`);
 }
 
-test('existing brand and React entry remain visible', () => {
+test('the branded Classical Mechanics cover uses the provided image', () => {
   const html = renderToStaticMarkup(React.createElement(App));
   has(html, 'La Brújula'); has(html, 'del Saber'); has(html, '/images/compass-logo.webp');
-  has(html, 'Enciende tu'); has(html, 'curiosidad.');
+  assert.match(html, /<h1\b[^>]*>\s*Mecánica\s+(?:<[^>]+>)*Clásica/);
+  const heroPath = '/images/fisica-encabezado.webp';
+  has(html, `src="${heroPath}"`);
+  assert.deepEqual(fs.readFileSync(path.join(root, 'public', heroPath)), fs.readFileSync(path.join(root, 'fisica-encabezado.webp')));
   assert.equal((html.match(/<main\b/g) || []).length, 1);
+  assert.doesNotMatch(html, /electricidad|circuit-hero/i);
+});
+test('five destinations stay public and the four course sections have no published content', () => {
+  const destinations = { inicio: 'Inicio', aprende: 'Aprende', laboratorio: 'Laboratorio', practica: 'Práctica', evaluacion: 'Evaluación' };
+  try {
+    for (const [id, title] of Object.entries(destinations)) {
+      global.window = { location: { hash: `#${id}` } };
+      const html = renderToStaticMarkup(React.createElement(App));
+      const nav = html.match(/<nav\b[^>]*aria-label="Navegación principal"[^>]*>(.*?)<\/nav>/)?.[1];
+      assert.ok(nav);
+      assert.equal((nav.match(/<a\b/g) || []).length, 5);
+      assert.match(nav, new RegExp(`<a(?=[^>]*href="#${id}")(?=[^>]*aria-current="page")[^>]*>${title}</a>`));
+      assert.doesNotMatch(html, /<iframe\b|electricidad|circuitos? eléctricos?|PhET|Wayground|Genially|Google Forms/i);
+      if (id !== 'inicio') {
+        assert.match(html, new RegExp(`<h1\\b[^>]*>${title}</h1>`));
+        has(html, 'Sin contenido publicado');
+      }
+    }
+  } finally {
+    delete global.window;
+  }
 });
 test('all stage deep links render their public heading and active anchor', () => {
   for (const stage of stages) {
@@ -191,8 +215,10 @@ test('semantic structure and accessible public controls', () => {
 });
 test('Spanish branded document identity and responsive/focus rules', () => {
   const document = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  has(document, 'lang="es"'); has(document, '<title>La Brújula del Saber · Explora la electricidad</title>');
-  has(document, 'name="description"'); has(document, 'name="theme-color" content="#073c3b"');
+  has(document, 'lang="es"'); has(document, '<title>La Brújula del Saber · Mecánica Clásica</title>');
+  assert.match(document, /<meta name="description" content="[^"\n]*[Mm]ecánica [Cc]lásica[^"\n]*"/);
+  assert.match(document, /name="theme-color" content="#[0-9a-f]{6}"/i);
+  assert.doesNotMatch(document, /electricidad/i);
   const css = fs.readFileSync(path.join(root, 'src/App.css'), 'utf8');
   for (const rule of ['max-width: 1150px', 'max-width: 760px', 'prefers-reduced-motion', ':focus-visible', 'scroll-margin-top']) has(css, rule);
   assert.ok(!document.includes('user-scalable=no'));
@@ -228,5 +254,14 @@ test('actual portal text and focus/control colors meet static AA contrast target
     assert.ok(contrast(color, '#ffffff') >= 3, `${color} focus/control boundary`);
   }
   assert.ok(contrast('#ffffff', tokens.ink) >= 4.5);
+
+  const portal = fs.readFileSync(path.join(root, 'src/portal/portal.css'), 'utf8');
+  const copper = portal.match(/--p-copper:\s*(#[\da-f]{6})/i)?.[1];
+  const paper = portal.match(/--p-paper:\s*(#[\da-f]{6})/i)?.[1];
+  const cover = portal.match(/\.home-hero\s*\{[^}]*background:\s*(#[\da-f]{6})/i)?.[1];
+  assert.ok(copper && paper && cover, 'Course cover and section color values are present');
+  for (const background of [cover, paper]) {
+    assert.ok(contrast(copper, background) >= 4.5, `Small copper text ${copper} on ${background}`);
+  }
 });
 console.log(`\n${count}/${count} checks passed (reducer sequences + React SSR/static source, not browser interactions).`);
