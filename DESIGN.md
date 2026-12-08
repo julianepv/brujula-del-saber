@@ -5,7 +5,7 @@ description: An editorial physics notebook for the Classical Mechanics portal.
 
 # Design direction
 
-Like the opening page of a physics notebook: warm paper, dark ink, a restrained copper accent, and the supplied experiment photograph. The compass remains the portal's mark. Use a clear reading order, generous space, and a strong typographic hierarchy rather than decorative dashboards or fabricated course content.
+Like the opening page of a physics field notebook: a deep green cover with a faint drafting grid, a warm copper accent, and the supplied experiment photograph presented as a numbered plate. Use paper tones for the course map and section pages. The compass remains the portal's mark.
 
 ## Shared system
 
@@ -14,7 +14,7 @@ Like the opening page of a physics notebook: warm paper, dark ink, a restrained 
 | Area | Rule |
 | --- | --- |
 | Cover | Give the subject title and the equipment photograph equal weight. Stack the copy above the photo on narrow screens. |
-| Course index | Give each destination its own clear link and a short description. Do not show progress or activity counts before they exist. |
+| Course map | Use a named navigation landmark and an ordered list. Each destination has one full-card link and a short description; the numbers show reading order, not progress. |
 | Section pages | Show the section title and its place in the course. Use the shared empty state while there is no published material. |
 | Navigation | Keep the five destinations discoverable. Show the current page, support keyboard focus, and preserve direct hash links. |
 

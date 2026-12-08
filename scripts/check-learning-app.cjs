@@ -53,6 +53,16 @@ test('the branded Classical Mechanics cover uses the provided image', () => {
   assert.equal((html.match(/<main\b/g) || []).length, 1);
   assert.doesNotMatch(html, /electricidad|circuit-hero/i);
 });
+test('the cover leads to a named map with the four course sections in order', () => {
+  const html = renderToStaticMarkup(React.createElement(App));
+  assert.match(html, /href="#aprende"[^>]*>Ir a Aprende/);
+  const map = html.match(/<nav\b[^>]*aria-labelledby="sections-title"[^>]*>(.*?)<\/nav>/)?.[1];
+  assert.ok(map, 'Home includes a separately named course map');
+  has(map, 'id="sections-title">Mapa de exploración</h2>');
+  const destinations = [...map.matchAll(/<a\b[^>]*href="(#[^"]+)"/g)].map(([, href]) => href);
+  assert.deepEqual(destinations, ['#aprende', '#laboratorio', '#practica', '#evaluacion']);
+  assert.equal((map.match(/<li\b/g) || []).length, 4);
+});
 test('five destinations stay public and the four course sections have no published content', () => {
   const destinations = { inicio: 'Inicio', aprende: 'Aprende', laboratorio: 'Laboratorio', practica: 'Práctica', evaluacion: 'Evaluación' };
   try {
@@ -258,10 +268,12 @@ test('actual portal text and focus/control colors meet static AA contrast target
   const portal = fs.readFileSync(path.join(root, 'src/portal/portal.css'), 'utf8');
   const copper = portal.match(/--p-copper:\s*(#[\da-f]{6})/i)?.[1];
   const paper = portal.match(/--p-paper:\s*(#[\da-f]{6})/i)?.[1];
-  const cover = portal.match(/\.home-hero\s*\{[^}]*background:\s*(#[\da-f]{6})/i)?.[1];
-  assert.ok(copper && paper && cover, 'Course cover and section color values are present');
-  for (const background of [cover, paper]) {
-    assert.ok(contrast(copper, background) >= 4.5, `Small copper text ${copper} on ${background}`);
+  const cover = portal.match(/--cover-bg:\s*(#[\da-f]{6})/i)?.[1];
+  const caption = portal.match(/--cover-caption:\s*(#[\da-f]{6})/i)?.[1];
+  const accent = portal.match(/--cover-accent:\s*(#[\da-f]{6})/i)?.[1];
+  assert.ok(copper && paper && cover && caption && accent, 'Course cover and section color values are present');
+  for (const [foreground, background] of [[copper, paper], [paper, cover], [caption, cover], [accent, cover]]) {
+    assert.ok(contrast(foreground, background) >= 4.5, `Small text ${foreground} on ${background}`);
   }
 });
 console.log(`\n${count}/${count} checks passed (reducer sequences + React SSR/static source, not browser interactions).`);

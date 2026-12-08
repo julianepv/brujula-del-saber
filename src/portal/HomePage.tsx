@@ -7,37 +7,36 @@ export function HomePage() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="portal-container home-hero-inner">
           <div className="home-hero-copy">
-            <p className="hero-eyebrow">Física · Cuaderno de campo 01</p>
+            <p className="hero-eyebrow">Cuaderno de campo <span aria-hidden="true">/</span> Física</p>
             <h1 id="home-title">Mecánica Clásica</h1>
-            <p>Observar el movimiento. Comprender las fuerzas. Descubrir las leyes que conectan el mundo físico.</p>
-            <a href="#aprende" className="hero-link">Comienza a explorar <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <p className="hero-description">¿Qué hace que algo se mueva, se detenga o mantenga el equilibrio? La física empieza por mirar de nuevo.</p>
+            <a href="#aprende" className="hero-link">Ir a Aprende <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
           <figure className="hero-figure">
-            <img src="/images/fisica-encabezado.webp" alt="Una esfera rueda por un plano inclinado de madera, junto a una balanza y varios resortes" width="2560" height="1463" fetchPriority="high" />
-            <figcaption>Movimiento, equilibrio y elasticidad <span>—</span> fenómenos para observar</figcaption>
+            <img src="/images/fisica-encabezado.webp" alt="Una esfera en un plano inclinado de madera, junto a una balanza y varios resortes" width="2560" height="1463" fetchPriority="high" />
+            <figcaption><span>FIG. 01</span> Mesa de mecánica</figcaption>
           </figure>
-          <span className="hero-index" aria-hidden="true">01 <i /> 05</span>
         </div>
       </section>
-      <section className="home-sections" aria-labelledby="sections-title">
-        <div className="portal-container">
-          <header className="sections-intro">
-            <p className="section-kicker">El recorrido <span>/</span> 01—04</p>
-            <h2 id="sections-title">Un espacio listo<br />para descubrir.</h2>
-            <p>Explora cada etapa cuando el contenido esté disponible.</p>
-          </header>
-          <div className="section-cards">
-            {courseSections.map(({ id, title, description, number, icon: Icon }) => (
-              <a className="section-card" href={`#${id}`} key={id}>
-                <span className="card-number">{number}</span>
-                <span className="card-icon"><Icon size={21} strokeWidth={1.6} aria-hidden="true" /></span>
+      <nav className="home-sections portal-container" aria-labelledby="sections-title">
+        <header className="sections-intro">
+          <p className="section-kicker">Ruta de aprendizaje</p>
+          <h2 id="sections-title">Mapa de exploración</h2>
+          <p>Cuatro espacios, de la primera pregunta a la evaluación. El material se irá publicando en cada sección.</p>
+        </header>
+        <ol className="section-cards" role="list">
+          {courseSections.map(({ id, title, description, number, icon: Icon }) => (
+            <li key={id}>
+              <a className="section-card" href={`#${id}`}>
+                <Icon className="card-icon" size={24} strokeWidth={1.6} aria-hidden="true" />
+                <span className="card-number" aria-hidden="true">{number}</span>
                 <span className="card-copy"><strong>{title}</strong><span>{description}</span></span>
                 <ArrowUpRight className="card-arrow" size={18} aria-hidden="true" />
               </a>
-            ))}
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </>
   )
 }

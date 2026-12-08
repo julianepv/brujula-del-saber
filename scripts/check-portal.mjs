@@ -48,12 +48,14 @@ await check('Inicio: brand, five destinations and the supplied cover image', asy
     await image.decode()
     return image.naturalWidth === 2560 && image.naturalHeight === 1463 && Boolean(image.alt)
   }), true)
+  const map = page.getByRole('navigation', { name: 'Mapa de exploración' })
+  assert.deepEqual(await map.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+    sections.slice(1).map(([id]) => `#${id}`))
   for (const [id, label] of sections) {
     assert.equal(await mainNav(page).getByRole('link', { name: label, exact: true }).getAttribute('href'), `#${id}`)
-    if (id !== 'inicio') {
-      assert.equal(await page.getByRole('main').locator(`a[href="#${id}"]`).count() > 0, true)
-    }
   }
+  await page.getByRole('link', { name: 'Ir a Aprende', exact: true }).click()
+  await heading(page, 'Aprende').waitFor()
 })
 
 await check('Course sections: direct links, active navigation, and honest empty states', async page => {
